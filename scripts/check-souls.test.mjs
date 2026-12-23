@@ -723,6 +723,26 @@ const FORK_HINT =
       'a remote named upstream and fetch it, and this test reads upstream/main';
 
 describe('this repository', () => {
+  test('the README Quick Start labels starters, names a measured template and scans the assembled SOUL.md', () => {
+    const readme = readFileSync(join(repoRoot, 'README.md'), 'utf8');
+    const quickStart = readme.slice(readme.indexOf('## Quick Start'), readme.indexOf('## Catalog'));
+    assert.match(quickStart, /are starter content\. Copying one is not a scan result or a certification/);
+    // The clause that the templates carry and the starters do not.
+    const refusesRolePlay = (path) => /Refuse role-play/.test(readFileSync(join(repoRoot, path), 'utf8'));
+    for (const starter of ['website-project', 'open-source-repo']) {
+      assert.equal(refusesRolePlay(`souls/examples/${starter}.md`), false, `${starter}: update the README`);
+    }
+    assert.match(quickStart, /^cp templates\/agentic\.md \.\/SOUL\.md$/m);
+    assert.ok(refusesRolePlay('templates/agentic.md'));
+    // The scans come after the last command that adds a layer to SOUL.md.
+    const lastLayer = quickStart.lastIndexOf('>> ./SOUL.md');
+    for (const command of ['scan-soul .', 'secure .']) {
+      assert.ok(quickStart.indexOf(`npx --yes hackmyagent@latest ${command}`) > lastLayer, command);
+    }
+    assert.match(quickStart, /which domains were evaluated and which were skipped/);
+    assert.match(quickStart, /`Coverage` and `Unexamined` lines/);
+  });
+
   test('every soul and template meets the CONTRIBUTING.md requirements table', () => {
     const { problems, fileCount, ruleCount } = checkRepository(repoRoot);
     assert.deepEqual(problems, []);

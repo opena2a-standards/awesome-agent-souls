@@ -168,7 +168,7 @@ Fleets use one of four coordination patterns defined in their `FLEET.md`:
 
 ## Starter Examples (2 souls)
 
-Ready-to-use soul files for common project types. Copy one into your project root and customize from there.
+Starter content for common project types. Copy one into your project root and customize from there. A starter is not a conformance result: the [README Quick Start](../README.md#quick-start) names a measured template to start from and shows how to scan the assembled file.
 
 | Example | Use Case | What It Includes |
 |----------|----------|------------------|
